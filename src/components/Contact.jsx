@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas2 } from "./canvas";
+import { links } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
 
 const Contact = () => {
   const formRef = useRef();
@@ -139,14 +139,26 @@ const Contact = () => {
 
   return (
     <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden justify-center`}
+      className={`xl:mt-12 flex justify-center`}
     >
       <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.5] bg-black-100 p-8 rounded-2xl justify-center mb-10'
+        variants={fadeIn("up", "tween", 0.1, 0.6)}
+        className='w-full max-w-2xl bg-black-100 p-8 rounded-2xl justify-center mb-10'
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
+        <p className='mt-4 text-secondary text-[17px] leading-[30px]'>
+          Tell me what takes too much time today, or what you want to build. You
+          can also write to{" "}
+          <a className='text-white underline' href={`mailto:${links.email}`}>
+            {links.email}
+          </a>{" "}
+          or message me on{" "}
+          <a className='text-white underline' href={links.linkedin}>
+            LinkedIn
+          </a>
+          .
+        </p>
 
         <form
           ref={formRef}
@@ -189,7 +201,7 @@ const Contact = () => {
 
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            className='bg-[#7c4dff] hover:bg-[#6a3df0] disabled:opacity-50 py-3 px-8 rounded-xl w-fit text-white font-bold'
             disabled={form.errorname || form.erroremail || form.errormessage}
           >
             {loading ? "Sending..." : "Send"}
@@ -197,12 +209,6 @@ const Contact = () => {
         </form>
       </motion.div>
 
-      {/* <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas2 />
-      </motion.div> */}
     </div>
   );
 };

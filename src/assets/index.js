@@ -14,7 +14,7 @@ import mongodb from "./tech/mongodb.png";
 import reactjs from "./tech/reactjs.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
-import threejs from "./tech/threejs.svg";
+import threejs from "./tech/threejs.png";
 import nextjs from "./tech/nextjs-original.png";
 import python from "./tech/python.png";
 import nodejs from "./tech/nodejs.png";

@@ -1,99 +1,87 @@
 import {
-  backend, web, creator,
-  javascript, typescript, reactjs, tailwind, git, docker, threejs, mongodb,
-  nextjs, python, nodejs, postgresql, redis, fastapi, kubernetes, nginx,
-  firebase, aws, prisma, vercel, openai, flask, tensorflow, selenium,
-  mysql, githubactions, grafana, framermotion, sqlalchemy, stripe,
-  anthropic, gemini, mastra, langchain, n8n, drizzle, pgvector,
-  whisper, spacy, vercelai, shadcnui, radixui, webgl, glsl, ffmpeg,
+  typescript, reactjs, nextjs, tailwind, threejs,
+  python, fastapi, nodejs, postgresql, drizzle, prisma, sqlalchemy,
+  openai, anthropic, gemini, stripe, docker, githubactions, vercel, nginx, n8n,
 } from "../assets";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "services", title: "Services" },
+  { id: "projects", title: "Projects" },
+  { id: "work", title: "Experience" },
+  { id: "contact", title: "Contact" },
 ];
+
+const links = {
+  email: "info@folt-labs.com",
+  linkedin: "https://www.linkedin.com/in/alexsvetoslavov/",
+  github: "https://github.com/Fowthy",
+};
 
 const services = [
   {
-    title: "Full-Stack Developer",
-    icon: web,
+    title: "Internal tools",
+    description:
+      "Admin panels, dashboards and reporting that replace spreadsheets and manual steps, built around how your team already works.",
   },
   {
-    title: "AI Automation Specialist",
-    icon: creator,
+    title: "AI automation",
+    description:
+      "Assistants and workflows connected to the systems you use, such as Google Workspace, Slack or monday.com, with a person confirming the steps that matter.",
   },
   {
-    title: "Software Architect",
-    icon: backend,
+    title: "Online shops",
+    description:
+      "Shops with payments, couriers and an admin panel, including product builders where customers design what they order.",
   },
   {
-    title: "Data Analyst",
-    icon: web,
+    title: "Hosting and upkeep",
+    description:
+      "Releases, backups, monitoring and fixes after launch, so the product keeps running once it is in use.",
   },
 ];
 
+const steps = [
+  {
+    title: "Agree the result",
+    text: "We write down what the finished work should do before I start building.",
+  },
+  {
+    title: "Build in the open",
+    text: "You see working versions along the way and can change direction early.",
+  },
+  {
+    title: "Check, then release",
+    text: "I use AI coding tools every day, which keeps projects quick. I direct the work, review and test what they produce, and I am responsible for the result.",
+  },
+  {
+    title: "Hand over or maintain",
+    text: "You get the code and documentation. I can also keep looking after it.",
+  },
+];
+
+// Shown as 3D balls. Keep this to tools used in current work.
 const technologies = [
-  // Frontend
-  { name: "Next.js", icon: nextjs },
-  { name: "React", icon: reactjs },
   { name: "TypeScript", icon: typescript },
-  { name: "JavaScript", icon: javascript },
+  { name: "React", icon: reactjs },
+  { name: "Next.js", icon: nextjs },
   { name: "Tailwind CSS", icon: tailwind },
   { name: "Three.js", icon: threejs },
-  { name: "Framer Motion", icon: framermotion },
-  { name: "shadcn/ui", icon: shadcnui },
-  { name: "Radix UI", icon: radixui },
-  // Backend
+  { name: "Node.js", icon: nodejs },
   { name: "Python", icon: python },
   { name: "FastAPI", icon: fastapi },
-  { name: "Flask", icon: flask },
-  { name: "Node.js", icon: nodejs },
-  // AI & ML
+  { name: "PostgreSQL", icon: postgresql },
+  { name: "Drizzle ORM", icon: drizzle },
+  { name: "Prisma", icon: prisma },
+  { name: "SQLAlchemy", icon: sqlalchemy },
   { name: "OpenAI", icon: openai },
   { name: "Anthropic Claude", icon: anthropic },
   { name: "Google Gemini", icon: gemini },
-  { name: "Mastra.ai", icon: mastra },
-  { name: "Vercel AI SDK", icon: vercelai },
-  { name: "LangChain", icon: langchain },
-  { name: "Whisper", icon: whisper },
-  { name: "Spacy", icon: spacy },
-  { name: "TensorFlow", icon: tensorflow },
-  // Databases
-  { name: "PostgreSQL", icon: postgresql },
-  { name: "Redis", icon: redis },
-  { name: "MongoDB", icon: mongodb },
-  { name: "MySQL", icon: mysql },
-  { name: "pgvector", icon: pgvector },
-  { name: "Prisma", icon: prisma },
-  { name: "Drizzle ORM", icon: drizzle },
-  { name: "SQLAlchemy", icon: sqlalchemy },
-  // DevOps & Infra
+  { name: "Stripe", icon: stripe },
   { name: "Docker", icon: docker },
-  { name: "Kubernetes", icon: kubernetes },
   { name: "Nginx", icon: nginx },
   { name: "GitHub Actions", icon: githubactions },
-  { name: "n8n", icon: n8n },
-  { name: "AWS", icon: aws },
   { name: "Vercel", icon: vercel },
-  { name: "Firebase", icon: firebase },
-  // Tools & Other
-  { name: "Git", icon: git },
-  { name: "FFmpeg", icon: ffmpeg },
-  { name: "Selenium", icon: selenium },
-  { name: "Grafana", icon: grafana },
-  { name: "Stripe", icon: stripe },
-  { name: "GLSL Shaders", icon: glsl },
-  { name: "WebGL", icon: webgl },
+  { name: "n8n", icon: n8n },
 ];
 
 const experiences = [
@@ -104,22 +92,20 @@ const experiences = [
     iconBg: "#1a1a2e",
     date: "December 2025 - Present",
     points: [
-      "Full-stack e-commerce web development and maintenance for B2B clients.",
-      "Building content automation pipelines and workflows.",
-      "CRM development and integration with existing business systems.",
+      "Full-stack development and maintenance of web projects for business clients.",
+      "Content automation workflows and integrations with existing business systems.",
     ],
   },
   {
-    title: "Founder & Lead Developer",
+    title: "Co-founder & Lead Developer",
     company_name: "Folt Labs",
     icon: './folt-labs.png',
     iconBg: "#1a1a2e",
     date: "December 2025 - Present",
     points: [
-      "Founded a software development company providing B2B full-stack and AI solutions.",
-      "Architected and delivered 10+ SaaS platforms for SEO/marketing clients including rank trackers, AI-powered fact-checkers, and document assistants.",
-      "Built AI agent systems using Mastra.ai, RAG with pgvector, and multi-LLM orchestration (OpenAI, Anthropic, Gemini).",
-      "Designed production infrastructure with Docker, PostgreSQL, Redis, Nginx, and n8n workflow automation.",
+      "Co-founded a software company that builds web applications, online shops and AI automation for businesses.",
+      "Lead and co-develop Brutal Noise, the company's own online shop with 3D product builders.",
+      "Handle the full path from planning and database design to hosting and releases.",
     ],
   },
   {
@@ -129,9 +115,8 @@ const experiences = [
     iconBg: "#383E56",
     date: "December 2024 - Present",
     points: [
-      "Developing and delivering SaaS platforms for SEO and digital marketing — rank trackers, SERP analysis tools, keyword research hubs.",
-      "Building AI-powered applications including fact-checkers, grammar tools, and an intelligent document assistant with RAG.",
-      "Working with Next.js, FastAPI, PostgreSQL, Redis, Docker, and multiple AI APIs (OpenAI, Anthropic, Gemini).",
+      "Internal tools and AI features for an SEO and digital marketing agency, from database to deployment.",
+      "Working with Next.js, FastAPI, PostgreSQL, Docker and AI APIs (OpenAI, Anthropic, Gemini).",
     ],
   },
   {
@@ -186,144 +171,76 @@ const experiences = [
   },
 ];
 
+const featuredProject = {
+  name: "Brutal Noise",
+  kind: "Own product, Folt Labs",
+  description:
+    "An online shop where bands and artists order custom CDs, T-shirts and pins without a minimum quantity. Customers design the product in 3D in the browser. The shop then prepares the print files, calculates the price, takes the payment and passes the order to the courier.",
+  role: "I lead the development and co-develop it with a teammate. Three of us run the shop.",
+  tags: ["Next.js", "TypeScript", "Three.js", "PostgreSQL", "Drizzle", "Stripe"],
+  image: "/brutalnoise.webp",
+  imageAlt: "The Brutal Noise T-shirt builder with a 3D shirt, sizes and colours",
+  link: "https://brutalnoise.bg/en",
+  builderLink: "https://brutalnoise.bg/en/tshirt-builder",
+};
+
 const projects = [
   {
     name: "AI Music Video Generator",
+    kind: "Personal project",
     description:
-      "AI-powered platform that generates professional music videos from audio files. Features audio analysis (BPM detection, section detection, energy analysis), AI character generation, creative direction with shot planning, keyframe and video clip generation via FAL.ai, and FFmpeg assembly with beat-synced cuts, crossfades, and color grading.",
-    tags: [
-      { name: "Next.js", color: "blue-text-gradient" },
-      { name: "Mastra.ai", color: "orange-text-gradient" },
-      { name: "Anthropic Claude", color: "green-text-gradient" },
-      { name: "FFmpeg", color: "pink-text-gradient" },
-      { name: "FAL.ai", color: "blue-text-gradient" },
-      { name: "TypeScript", color: "orange-text-gradient" },
-    ],
-    image: '',
-    source_code_link: "https://github.com/Fowthy",
+      "Turns an audio file into a music video. It detects tempo and sections, plans the shots with AI, generates the clips and cuts them to the beat.",
+    tags: ["Next.js", "Mastra", "Claude", "FFmpeg", "FAL.ai"],
   },
   {
     name: "PS1 Web Game Engine",
+    kind: "Personal project",
     description:
-      "A TypeScript game engine recreating PlayStation 1 graphics aesthetics through custom GLSL shaders. Features vertex snapping, affine texture mapping, color quantization, 320x240 rendering, first/third-person cameras, and collision detection — all running in the browser.",
-    tags: [
-      { name: "TypeScript", color: "blue-text-gradient" },
-      { name: "Three.js", color: "orange-text-gradient" },
-      { name: "GLSL Shaders", color: "green-text-gradient" },
-      { name: "Vite", color: "pink-text-gradient" },
-      { name: "WebGL", color: "blue-text-gradient" },
-    ],
-    image: '',
-    source_code_link: "https://github.com/Fowthy/ps1_webgame",
-  },
-  {
-    name: "3D NEXUS - Neural Architecture",
-    description:
-      "Immersive 3D web experience simulating descent through 7 layers of a digital neural architecture. Built with Three.js featuring 15,000 star particles, lightning systems, bloom post-processing, scroll-based navigation, and 60fps performance — all in a single HTML file.",
-    tags: [
-      { name: "Three.js", color: "blue-text-gradient" },
-      { name: "WebGL", color: "orange-text-gradient" },
-      { name: "GLSL", color: "green-text-gradient" },
-      { name: "JavaScript", color: "pink-text-gradient" },
-    ],
-    image: '',
-    source_code_link: "https://github.com/Fowthy",
-  },
-  {
-    name: "SUE AI - K8s Anomaly Detection",
-    description:
-      "Machine learning system for detecting and predicting irregularities in Kubernetes networking logs. Implements multiple models including SVM, Isolation Forest, Transformers, and ANNs with DVC pipeline for experiment tracking and reproducibility.",
-    tags: [
-      { name: "Python", color: "blue-text-gradient" },
-      { name: "Machine Learning", color: "orange-text-gradient" },
-      { name: "Kubernetes", color: "green-text-gradient" },
-      { name: "DVC", color: "pink-text-gradient" },
-      { name: "Streamlit", color: "blue-text-gradient" },
-    ],
-    image: '',
-    source_code_link: "https://github.com/Fowthy/SueAI",
-  },
-  {
-    name: "Capitool",
-    image: './capitool.jpeg',
-    description:
-      "Capitool is a financial web application that allows users to manage their finances, track their expenses and pay card-less using QR code payments. I developed parts of the front-end, including custom design for the bank ABN AMRO.",
-    tags: [
-      { name: "jQuery", color: "orange-text-gradient" },
-      { name: "PHP", color: "blue-text-gradient" },
-      { name: "Bootstrap", color: "green-text-gradient" },
-      { name: "SCSS", color: "pink-text-gradient" },
-      { name: "Webpack", color: "blue-text-gradient" },
-    ],
-    source_code_link: "https://capitool.com/",
-  },
-  {
-    name: "DAF Maintenance Predictor",
-    description:
-      "Condition-based maintenance prediction system for DAF's Engine Factory. Monitors machine data across multiple axes, detects anomalies, and schedules preventive maintenance using ML models and Grafana dashboards.",
-    tags: [
-      { name: "Python", color: "blue-text-gradient" },
-      { name: "Grafana", color: "orange-text-gradient" },
-      { name: "MySQL", color: "green-text-gradient" },
-      { name: "Docker", color: "blue-text-gradient" },
-      { name: "Bash", color: "pink-text-gradient" },
-    ],
-    image: './daf.jpg',
-    source_code_link: "https://github.com/Fowthy/DAF-Maintenance-Prediction",
+      "A small browser game engine that recreates PlayStation 1 graphics with custom shaders, including wobbling vertices, warped textures and a 320x240 picture.",
+    tags: ["TypeScript", "Three.js", "GLSL"],
+    link: "https://github.com/Fowthy/ps1_webgame",
+    linkLabel: "Source code",
   },
   {
     name: "Appsemble AI",
+    kind: "Internship at d-centralize",
     description:
-      "Designed to simplify the process of integrating and chaining multiple Large Language Models (LLMs) to create powerful AI workflows. Built during internship at d-centralize for the Appsemble low-code platform.",
-    tags: [
-      { name: "Next.js", color: "blue-text-gradient" },
-      { name: "LangChain", color: "orange-text-gradient" },
-      { name: "Ollama", color: "green-text-gradient" },
-      { name: "Python", color: "blue-text-gradient" },
-    ],
-    image: './appsembleai.png',
-    source_code_link: "https://gitlab.com/appsemble/appsemble-ai/",
+      "A tool for connecting several language models into one workflow, made for the Appsemble low-code platform.",
+    tags: ["Next.js", "LangChain", "Ollama", "Python"],
+    image: "/appsembleai.png",
+    link: "https://gitlab.com/appsemble/appsemble-ai/",
+    linkLabel: "Source code",
+  },
+  {
+    name: "Capitool",
+    kind: "Employment",
+    description:
+      "A financial web app for managing money and paying by QR code. I developed parts of the front end, including a custom design for ABN AMRO.",
+    tags: ["jQuery", "PHP", "SCSS"],
+    image: "/capitool.jpeg",
+    link: "https://capitool.com/",
+    linkLabel: "Website",
+  },
+  {
+    name: "DAF Maintenance Predictor",
+    kind: "Study project",
+    description:
+      "Watches machine data from DAF's engine factory, detects unusual readings and helps plan maintenance before something breaks.",
+    tags: ["Python", "Grafana", "MySQL", "Docker"],
+    image: "/daf.jpg",
+    link: "https://github.com/Fowthy/DAF-Maintenance-Prediction",
+    linkLabel: "Source code",
   },
   {
     name: "StudioNest",
+    kind: "Study project",
     description:
-      "Full-stack web app for booking rehearsal rooms and studios. Built with microservices architecture, fully tested with integration tests, CI/CD via GitHub Actions, and deployed to Kubernetes.",
-    tags: [
-      { name: "Next.js", color: "blue-text-gradient" },
-      { name: "FastAPI", color: "green-text-gradient" },
-      { name: "Docker", color: "blue-text-gradient" },
-      { name: "Kubernetes", color: "orange-text-gradient" },
-      { name: "GitHub Actions", color: "pink-text-gradient" },
-    ],
-    image: './studionest.png',
-    source_code_link: "https://github.com/Fowthy/StudioNest-API",
-  },
-  {
-    name: "NLP Playground",
-    description:
-      "Collection of AI applications leveraging NLP: an AI Album Generator, Mood Analyzer with emotional tone evaluation, and Health & Fitness Advisor with personalized guidance — all built with LangChain and Streamlit.",
-    tags: [
-      { name: "Python", color: "blue-text-gradient" },
-      { name: "LangChain", color: "orange-text-gradient" },
-      { name: "OpenAI", color: "green-text-gradient" },
-      { name: "Streamlit", color: "pink-text-gradient" },
-    ],
-    image: '',
-    source_code_link: "https://github.com/Fowthy/NLP_Playground",
-  },
-  {
-    name: "Ordina Train Predictor",
-    description:
-      "AI tool to predict train delays in the Dutch railway system. Built with ML models for forecasting delays based on historical data. Developed for the company Ordina.",
-    tags: [
-      { name: "Python", color: "blue-text-gradient" },
-      { name: "TensorFlow", color: "orange-text-gradient" },
-      { name: "Jupyter", color: "green-text-gradient" },
-      { name: "Data Science", color: "pink-text-gradient" },
-    ],
-    image: './ordina.jpg',
-    source_code_link: "https://github.com/Fowthy/Train-Delay-Predictor",
+      "A web app for booking rehearsal rooms and studios, split into services with integration tests and automated releases.",
+    tags: ["Next.js", "FastAPI", "Docker", "Kubernetes"],
+    image: "/studionest.png",
+    link: "https://github.com/Fowthy/StudioNest-API",
+    linkLabel: "Source code",
   },
 ];
 
-export { services, technologies, experiences, projects };
+export { links, services, steps, technologies, experiences, featuredProject, projects };
