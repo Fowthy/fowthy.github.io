@@ -10,8 +10,9 @@ const StarWrapper = (Component, idName) =>
         variants={staggerContainer()}
         initial='hidden'
         whileInView='show'
-        viewport={{ once: true, amount: 0.25 }}
-        className={`${styles.padding}  ${idName == "contacdt" ? 'h-[100vh]' : 'max-w-7xl'}  mx-auto relative z-0`}
+        // "some": a section taller than a phone screen never reaches a fixed share
+        viewport={{ once: true, amount: "some" }}
+        className={`${styles.padding}  max-w-7xl mx-auto relative z-0`}
       >
         <span className='hash-span' id={idName}>
           &nbsp;

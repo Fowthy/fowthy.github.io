@@ -1,5 +1,5 @@
 import React, { Suspense, useState, useRef, useEffect, Component } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import {
   Decal,
   Float,
@@ -8,10 +8,8 @@ import {
   Html,
 } from "@react-three/drei";
 
-import { motion } from "framer-motion";
 import CanvasLoader from "./Loader";
 import { technologies } from "../constants";
-import { staggerContainer } from "../utils/motion";
 
 // Error boundary to catch per-ball texture/render failures
 class BallErrorBoundary extends Component {
@@ -72,61 +70,74 @@ const TechBall = (props) => (
   </BallErrorBoundary>
 );
 
+const SPACING = 2.8;
+const FOV = 50;
+const PADDING = 1.8; // ball radius plus room to float
+
+const columnsFor = (width) => {
+  if (width < 480) return 3;
+  if (width < 768) return 4;
+  if (width < 1024) return 5;
+  return 7;
+};
+
 const Tech = () => {
-  const [cols, setCols] = useState(7);
+  const wrapperRef = useRef(null);
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
-    const updateCols = () => {
-      const width = window.innerWidth;
-      if (width < 480) setCols(3);
-      else if (width < 768) setCols(4);
-      else if (width < 1024) setCols(5);
-      else setCols(7);
-    };
-    updateCols();
-    window.addEventListener('resize', updateCols);
-    return () => window.removeEventListener('resize', updateCols);
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width)
+    );
+    observer.observe(wrapperRef.current);
+    return () => observer.disconnect();
   }, []);
 
-  const spacing = 2.8;
+  const cols = columnsFor(width);
   const totalRows = Math.ceil(technologies.length / cols);
 
-  // Calculate camera distance to fit all balls with padding
-  const fov = 50;
-  const gridHalfHeight = ((totalRows - 1) / 2) * spacing + 2; // +2 for ball radius + float buffer
-  const cameraZ = gridHalfHeight / Math.tan((fov / 2) * Math.PI / 180) + 2; // +2 extra padding
-  const height = Math.max(400, totalRows * 140 + 80);
+  // The canvas gets the same proportions as the grid, so no ball is cut off.
+  const gridWidth = (cols - 1) * SPACING + PADDING * 2;
+  const gridHeight = (totalRows - 1) * SPACING + PADDING * 2;
+  const canvasWidth = Math.min(width, 1000);
+  const height = (canvasWidth * gridHeight) / gridWidth;
+  // +1 because the front of each ball is one unit closer to the camera
+  const cameraZ = gridHeight / 2 / Math.tan(((FOV / 2) * Math.PI) / 180) + 1;
 
   return (
-    <div style={{ width: '100%', height: `${height}px` }}>
-      <Canvas
-        camera={{ position: [0, 0, cameraZ], fov }}
-        dpr={[1, 2]}
-        gl={{ preserveDrawingBuffer: true }}
-      >
-        <ambientLight intensity={0.25} />
-        <directionalLight position={[0, 0, 5]} />
-        <Suspense fallback={<CanvasLoader />}>
-          {technologies.map((tech, i) => {
-            const row = Math.floor(i / cols);
-            const col = i % cols;
-            const itemsInRow = Math.min(cols, technologies.length - row * cols);
-            const rowOffset = (cols - itemsInRow) * spacing / 2;
-            const x = (col - (cols - 1) / 2) * spacing + rowOffset;
-            const y = ((totalRows - 1) / 2 - row) * spacing;
+    <div ref={wrapperRef} aria-hidden='true'>
+      {width > 0 && (
+        <div className='mx-auto' style={{ width: canvasWidth, height }}>
+          <Canvas
+            key={cols}
+            camera={{ position: [0, 0, cameraZ], fov: FOV }}
+            dpr={[1, 2]}
+          >
+            <ambientLight intensity={0.25} />
+            <directionalLight position={[0, 0, 5]} />
+            <Suspense fallback={<CanvasLoader />}>
+              {technologies.map((tech, i) => {
+                const row = Math.floor(i / cols);
+                const col = i % cols;
+                const itemsInRow = Math.min(cols, technologies.length - row * cols);
+                const rowOffset = ((cols - itemsInRow) * SPACING) / 2;
+                const x = (col - (cols - 1) / 2) * SPACING + rowOffset;
+                const y = ((totalRows - 1) / 2 - row) * SPACING;
 
-            return (
-              <TechBall
-                key={tech.name}
-                icon={tech.icon}
-                position={[x, y, 0]}
-                name={tech.name}
-              />
-            );
-          })}
-        </Suspense>
-        <Preload all />
-      </Canvas>
+                return (
+                  <TechBall
+                    key={tech.name}
+                    icon={tech.icon}
+                    position={[x, y, 0]}
+                    name={tech.name}
+                  />
+                );
+              })}
+            </Suspense>
+            <Preload all />
+          </Canvas>
+        </div>
+      )}
     </div>
   );
 };
@@ -145,15 +156,7 @@ class TechErrorBoundary extends Component {
 
 const SafeTech = () => (
   <TechErrorBoundary>
-    <motion.section
-      variants={staggerContainer()}
-      initial='hidden'
-      whileInView='show'
-      viewport={{ once: true, amount: 0.1 }}
-      className='max-w-[1600px] mx-auto px-2 sm:px-4 sm:py-16 py-10 relative z-0'
-    >
-      <Tech />
-    </motion.section>
+    <Tech />
   </TechErrorBoundary>
 );
 

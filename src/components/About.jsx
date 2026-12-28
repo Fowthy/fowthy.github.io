@@ -1,69 +1,64 @@
-import {Tilt} from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services } from "../constants";
+import { services, steps } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
-
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
-        <img
-          src={icon}
-          alt='web-development'
-          className='w-16 h-16 object-contain'
-        />
-
-        <h3 className='text-white text-[20px] font-bold text-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
 
 const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>About me.</h2>
+        <p className={styles.sectionSubText}>What I can do for you</p>
+        <h2 className={styles.sectionHeadText}>Services.</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-
-
-      I'm a full-stack developer and AI automation specialist with 6+ years of experience building production software.
-      I architect and build SaaS platforms, AI-powered applications, and data-driven tools — from SEO rank trackers
-      to AI document assistants with RAG and multi-LLM orchestration. My stack spans Next.js, React, Python, FastAPI,
-      PostgreSQL, Docker, and modern AI tools like Mastra.ai, OpenAI, Anthropic Claude, and Google Gemini.
-      I hold a bachelor's degree in Software Engineering from Fontys University of Applied Sciences.
-      Currently running Folt Labs, delivering B2B software solutions.
-
+        I have worked in web development since 2019 and hold a bachelor's degree
+        in Software Engineering from Fontys University of Applied Sciences. I
+        take projects from the first idea to a running product, and I am
+        available part time or full time.
       </motion.p>
 
-      <div className='mt-20 flex flex-wrap gap-10'>
+      <div className='mt-12 grid md:grid-cols-2 gap-6'>
         {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
+          <motion.div
+            key={service.title}
+            variants={fadeIn("up", "tween", index * 0.1, 0.5)}
+            className='green-pink-gradient p-[1px] rounded-[20px]'
+          >
+            <div className='bg-tertiary rounded-[20px] p-7 h-full'>
+              <h3 className='text-white text-[22px] font-bold'>
+                {service.title}
+              </h3>
+              <p className='mt-3 text-secondary text-[16px] leading-[27px]'>
+                {service.description}
+              </p>
+            </div>
+          </motion.div>
         ))}
       </div>
+
+      <motion.div variants={fadeIn("up", "tween", 0.2, 0.5)} className='mt-20'>
+        <h3 className='text-white font-bold text-[30px]'>How I work</h3>
+        <ol className='mt-8 grid md:grid-cols-2 xl:grid-cols-4 gap-8'>
+          {steps.map((step) => (
+            <li key={step.title} className='border-t-2 border-[#915EFF] pt-4'>
+              <h4 className='text-white font-semibold text-[18px]'>
+                {step.title}
+              </h4>
+              <p className='mt-2 text-secondary text-[15px] leading-[25px]'>
+                {step.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </motion.div>
     </>
   );
 };
 
-export default SectionWrapper(About, "about");
+export default SectionWrapper(About, "services");
